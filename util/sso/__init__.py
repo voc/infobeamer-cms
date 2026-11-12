@@ -100,10 +100,10 @@ for provider in CONFIG["oauth2_providers"]:
 
 
 DEFAULT_SSO_PROVIDER = CONFIG.get(
-    "DEFAULT_SSO_PROVIDER", list(CONFIG["oauth2_providers"].keys())[0]
+    "DEFAULT_SSO_PROVIDER", next(iter(CONFIG["oauth2_providers"].keys()))
 )
 DEFAULT_ADMIN_SSO_PROVIDER = CONFIG.get(
-    "DEFAULT_ADMIN_SSO_PROVIDER", list(CONFIG["oauth2_providers"].keys())[0]
+    "DEFAULT_ADMIN_SSO_PROVIDER", next(iter(CONFIG["oauth2_providers"].keys()))
 )
 
 assert DEFAULT_SSO_PROVIDER in CONFIG["oauth2_providers"], (

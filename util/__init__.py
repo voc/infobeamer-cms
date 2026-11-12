@@ -3,9 +3,9 @@ import os
 import random
 import shutil
 import tempfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from functools import wraps
-from typing import NamedTuple, Optional
+from typing import NamedTuple
 
 import requests
 from flask import abort, current_app, g, jsonify, redirect, request, session, url_for
@@ -59,10 +59,10 @@ class Asset(NamedTuple):
     state: State
     userid: str
     username: str
-    starts: Optional[int] = None
-    ends: Optional[int] = None
-    moderate_url: Optional[str] = None
-    moderated_by: Optional[str] = None
+    starts: int | None = None
+    ends: int | None = None
+    moderate_url: str | None = None
+    moderated_by: str | None = None
 
     def to_dict(self, user_data=False, mod_data=False):
         result = {
@@ -157,12 +157,12 @@ def is_within_timeframe():
     if CONFIG["TIME_MIN"] == CONFIG["TIME_MAX"] == 0:
         # if both min and max time are zero, consider the event to be always open
         return True
-    now = datetime.now(timezone.utc).timestamp()
+    now = datetime.now(UTC).timestamp()
     return CONFIG["TIME_MIN"] < now < CONFIG["TIME_MAX"]
 
 
 def get_random():
-    return "".join("%02x" % random.getrandbits(8) for _ in range(64))
+    return "".join(f"{random.getrandbits(8):02x}" for _ in range(64))
 
 
 def cached_asset_name(asset: Asset):

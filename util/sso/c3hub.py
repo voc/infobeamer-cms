@@ -1,5 +1,5 @@
 from flask import current_app as app
-from requests import get as get
+from requests import get
 
 from conf import CONFIG
 
@@ -21,7 +21,7 @@ def c3hub_badge_after_confirm(asset):
     if "badge_claim_url" not in CONFIG["oauth2_providers"]["c3hub"]:
         return
 
-    userid = asset.userid[len("c3hub:") :]  # noqa: E203
+    userid = asset.userid[len("c3hub:") :]
     try:
         r = get(
             CONFIG["oauth2_providers"]["c3hub"]["badge_claim_url"].format(
@@ -31,4 +31,6 @@ def c3hub_badge_after_confirm(asset):
         )
         r.raise_for_status()
     except Exception as e:
-        app.logger.error(f"Failed to get badge for {asset.userid} ({asset.username!r}): {e!r}")
+        app.logger.error(
+            f"Failed to get badge for {asset.userid} ({asset.username!r}): {e!r}"
+        )

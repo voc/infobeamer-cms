@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from logging import getLogger
 
 from conf import CONFIG
@@ -18,14 +18,12 @@ def check_github_allowed_login(userinfo_json):
     if userinfo_json["type"] != "User":
         return False
 
-    age = datetime.now(timezone.utc) - datetime.fromisoformat(
+    age = datetime.now(UTC) - datetime.fromisoformat(
         userinfo_json["created_at"]
     )
     LOG.info(f"user is {age.days} days old")
     LOG.info("user has {} followers".format(userinfo_json["followers"]))
-    if age.days < 31 and userinfo_json["followers"] < 10:
-        return False
-    return True
+    return not (age.days < 31 and userinfo_json["followers"] < 10)
 
 
 def check_github_is_admin(userinfo_json):

@@ -3,12 +3,12 @@ import random
 import socket
 from base64 import urlsafe_b64encode
 from collections import defaultdict
-from datetime import datetime, timezone
+from collections.abc import Iterable
+from datetime import UTC, datetime
 from hashlib import sha256
 from os.path import abspath, dirname, join
 from secrets import token_hex
 from subprocess import check_output
-from typing import Iterable
 from urllib.parse import urlencode
 
 import requests
@@ -77,11 +77,9 @@ try:
         VERSION = f.read().strip()[:8]
 except Exception:
     try:
-        VERSION = check_output(
-            ["git", "rev-parse", "--short", "HEAD"]
-        ).strip()
+        VERSION = check_output(["git", "rev-parse", "--short", "HEAD"]).strip()
     except Exception:
-        pass
+        app.logger.error("Could not determine running version, continuing without cache buster")
 
 
 class SubmissionsCollector(Collector):
@@ -94,7 +92,7 @@ class SubmissionsCollector(Collector):
         )
         for state in State:
             # Add any states that we know about but have 0 assets in them
-            if state.value not in counts.keys():
+            if state.value not in counts:
                 counts[state.value] = 0
         for s, c in counts.items():
             g.add_metric([s], c)
@@ -170,12 +168,12 @@ def layout_context_variables():
         "VERSION": VERSION,
     }
 
-    start_time = datetime.fromtimestamp(CONFIG["TIME_MIN"], timezone.utc)
+    start_time = datetime.fromtimestamp(CONFIG["TIME_MIN"], UTC)
 
-    for provider, config in CONFIG["oauth2_providers"].items():
+    for provider in CONFIG["oauth2_providers"]:
         result["sso_providers"][provider] = SSO_CONFIG[provider]["display_name"]
 
-    if not g.userid and start_time > datetime.now(timezone.utc):
+    if not g.userid and start_time > datetime.now(UTC):
         result["start_time"] = start_time.strftime("%F %T")
 
     return result
@@ -386,7 +384,7 @@ def content_upload():
 
     filename = "user/{}/{}_{}.{}".format(
         g.userid,
-        datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+        datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S"),
         token_hex(8),
         extension,
     )
@@ -560,7 +558,7 @@ def content_update(asset_id):
     try:
         update_asset_userdata(asset, starts=starts, ends=ends)
     except Exception as e:
-        app.logger.error(f"content_update({asset_id}) {repr(e)}")
+        app.logger.error(f"content_update({asset_id}) {e!r}")
         return error("Cannot update")
 
     return jsonify(ok=True)
@@ -587,7 +585,7 @@ def content_delete(asset_id):
                 os.remove(asset_path)
         update_asset_userdata(asset, state=State.DELETED)
     except Exception as e:
-        app.logger.error(f"content_delete({asset_id}) {repr(e)}")
+        app.logger.error(f"content_delete({asset_id}) {e!r}")
         return error("Cannot delete")
 
     return jsonify(ok=True)

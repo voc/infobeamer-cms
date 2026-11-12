@@ -16,7 +16,7 @@ log.info("Starting sync")
 
 
 def asset_to_tiles(asset: Asset):
-    log.debug("adding {} to Page".format(asset.id))
+    log.debug(f"adding {asset.id} to Page")
 
     tiles = []
     if asset.filetype == "video":
