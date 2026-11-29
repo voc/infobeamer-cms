@@ -29,7 +29,7 @@ def c3hub_badge_after_confirm(asset):
             timeout=5,
         )
         r.raise_for_status()
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         app.logger.error(
             f"Failed to get badge for {asset.userid} ({asset.username!r}): {e!r}"
         )

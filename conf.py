@@ -8,7 +8,6 @@ import logging
 from os import environ
 from os.path import exists
 
-
 NO_DEFAULT = object()
 
 
