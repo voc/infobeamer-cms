@@ -13,7 +13,7 @@ LOG = getLogger("Notifier")
 
 class Notifier:
     def __init__(self):
-        self.config = CONFIG["NOTIFIER"]
+        self.config = CONFIG.get("NOTIFIER", {})
         LOG.debug(f"init {self.config=}")
 
         self.mqtt = None

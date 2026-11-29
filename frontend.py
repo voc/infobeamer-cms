@@ -56,7 +56,7 @@ app = Flask(
     __name__,
     static_folder=CONFIG.get("STATIC_PATH", "static"),
 )
-app.secret_key = CONFIG.get("URL_KEY")
+app.secret_key = CONFIG["URL_KEY"]
 app.wsgi_app = ProxyFix(app.wsgi_app)
 
 for copy_key in (
@@ -75,11 +75,13 @@ VERSION = ""
 try:
     with open(join(abspath(dirname(__file__)), ".bundlewrap_git_deploy")) as f:
         VERSION = f.read().strip()[:8]
-except Exception:
+except Exception:  # noqa: BLE001
     try:
         VERSION = check_output(["git", "rev-parse", "--short", "HEAD"]).strip()
-    except Exception:
-        app.logger.error("Could not determine running version, continuing without cache buster")
+    except Exception:  # noqa: BLE001
+        app.logger.error(
+            "Could not determine running version, continuing without cache buster"
+        )
 
 
 class SubmissionsCollector(Collector):
@@ -162,7 +164,7 @@ def before_request():
 def layout_context_variables():
     result = {
         "default_sso_provider": DEFAULT_SSO_PROVIDER,
-        "source_url": CONFIG["FAQ"]["SOURCE"],
+        "source_url": CONFIG.get("FAQ/SOURCE"),
         "sso_providers": {},
         "start_time": {},
         "VERSION": VERSION,
@@ -184,7 +186,7 @@ def login(provider):
     if g.userid:
         return redirect(url_for("dashboard"))
 
-    provider_config = CONFIG["oauth2_providers"].get(provider, {})
+    provider_config = CONFIG.get(("oauth2_providers", provider), {})
     if not provider_config or provider not in SSO_CONFIG:
         abort(404)
 
@@ -218,7 +220,7 @@ def oauth2_callback(provider):
     if g.userid:
         return redirect(url_for("dashboard"))
 
-    provider_config = CONFIG["oauth2_providers"].get(provider, {})
+    provider_config = CONFIG.get(("oauth2_providers", provider), {})
     if not provider_config or provider not in SSO_CONFIG:
         abort(404)
 
@@ -322,7 +324,7 @@ def faq():
 
 @app.route("/interrupt")
 def saal():
-    auth = CONFIG.get("INTERRUPT_KEY")
+    auth = CONFIG.get("INTERRUPT_KEY", None)
     if not auth:
         abort(404)
     if not g.user_is_admin and request.args.get("auth") != auth:
@@ -439,7 +441,7 @@ def content_upload():
 def content_request_review(asset_id):
     try:
         asset = ib.get(f"asset/{asset_id}")
-    except Exception:
+    except Exception:  # noqa: BLE001
         abort(404)
 
     if asset["userdata"].get("userid") != g.userid:
@@ -490,7 +492,7 @@ def content_request_review(asset_id):
 def content_moderate(asset_id):
     try:
         asset = get_asset(asset_id)
-    except Exception:
+    except Exception:  # noqa: BLE001
         app.logger.info(
             f"request to moderate asset {asset_id} failed because asset does not exist"
         )
@@ -513,7 +515,7 @@ def content_moderate(asset_id):
 def content_moderate_result(asset_id, result):
     try:
         asset = ib.get(f"asset/{asset_id}")
-    except Exception:
+    except Exception:  # noqa: BLE001
         app.logger.info(
             f"request to moderate asset {asset_id} failed because asset does not exist"
         )
@@ -546,7 +548,7 @@ def content_moderate_result(asset_id, result):
 def content_update(asset_id):
     try:
         asset = ib.get(f"asset/{asset_id}")
-    except Exception:
+    except Exception:  # noqa: BLE001
         abort(404)
 
     starts = request.values.get("starts", type=int)
@@ -557,7 +559,7 @@ def content_update(asset_id):
 
     try:
         update_asset_userdata(asset, starts=starts, ends=ends)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         app.logger.error(f"content_update({asset_id}) {e!r}")
         return error("Cannot update")
 
@@ -569,7 +571,7 @@ def content_update(asset_id):
 def content_delete(asset_id):
     try:
         asset = ib.get(f"asset/{asset_id}")
-    except Exception:
+    except Exception:  # noqa: BLE001
         abort(404)
 
     if asset["userdata"].get("userid") != g.userid:
@@ -584,7 +586,7 @@ def content_delete(asset_id):
             if os.path.exists(asset_path):
                 os.remove(asset_path)
         update_asset_userdata(asset, state=State.DELETED)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         app.logger.error(f"content_delete({asset_id}) {e!r}")
         return error("Cannot delete")
 
