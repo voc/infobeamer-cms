@@ -5,24 +5,51 @@ except ImportError:
     from rtoml import load as toml_load
 
 import logging
-from json import load
 from os import environ
+from os.path import exists
 
-with open(environ["SETTINGS"]) as f:
-    CONFIG = toml_load(f.read())
 
-for i in ("ADMIN_USERS", "NO_LIMIT_USERS"):
-    if i not in CONFIG and f"{i}_JSON" in CONFIG:
-        with open(CONFIG[f"{i}_JSON"]) as f:
-            CONFIG[i] = load(f)
+NO_DEFAULT = object()
 
-# set a bunch of defaults to make the remaining code more readable
-for i in ("ADMIN_USERS", "NO_LIMIT_USERS", "SETUP_IDS"):
-    if i not in CONFIG:
-        CONFIG[i] = []
 
-if "NOTIFIER" not in CONFIG:
-    CONFIG["NOTIFIER"] = {}
+class ConfigurationItemNotFound(Exception):
+    pass
+
+
+class InfobeamerCmsConfig:
+    def __init__(self):
+        with open(environ["SETTINGS"]) as f:
+            self.toml_config = toml_load(f.read())
+
+    def __getitem__(self, item):
+        return self.get(item)
+
+    def get(self, item, default=NO_DEFAULT):
+        if not isinstance(item, tuple):
+            item = tuple(item.split("/"))
+
+        result = self.toml_config.copy()
+        for seg in item:
+            result = result.get(seg)
+
+            if result is None:
+                break
+
+        if result is not None:
+            return result
+
+        filename = environ.get(f"INFOBEAMER_CMS__{'__'.join(item)}".upper())
+        if filename and exists(filename):
+            with open(filename) as f:
+                return f.read().strip()
+
+        if default != NO_DEFAULT:
+            return default
+
+        raise ConfigurationItemNotFound("/".join(item))
+
+
+CONFIG = InfobeamerCmsConfig()
 
 logging.basicConfig(
     format="[%(levelname)s %(name)s] %(message)s",
