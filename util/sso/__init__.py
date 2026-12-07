@@ -30,7 +30,7 @@ SSO_CONFIG = {
         "display_name": "40C3 Hub",
         "authorize_url": "https://events.ccc.de/congress/2026/hub/sso/authorize/",
         "token_url": "https://events.ccc.de/congress/2026/hub/sso/token/",
-        "scopes": ["40c3_attendee"],
+        "scopes": ["openid", "profile", "uffd_link"],
         "userinfo_url": "https://api.events.ccc.de/congress/2026/me",
         "challenge_instead_of_state": True,
         "functions": {
