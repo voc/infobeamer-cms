@@ -18,19 +18,18 @@ def check_c3hub_allowed_login(userinfo_json):
 
 
 def c3hub_badge_after_confirm(asset):
-    if "badge_claim_url" not in CONFIG["oauth2_providers"]["c3hub"]:
+    url = CONFIG.get("oauth2_providers/c3hub/badge_claim_url", None)
+    if not url:
         return
 
     userid = asset.userid[len("c3hub:") :]
     try:
         r = get(
-            CONFIG["oauth2_providers"]["c3hub"]["badge_claim_url"].format(
-                userid=userid
-            ),
+            url.format(userid=userid),
             timeout=5,
         )
         r.raise_for_status()
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         app.logger.error(
             f"Failed to get badge for {asset.userid} ({asset.username!r}): {e!r}"
         )

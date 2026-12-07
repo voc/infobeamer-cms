@@ -12,49 +12,7 @@ on:
 
 
 jobs:
-  isort:
-    name: isort
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: install gettext
-        run: sudo apt install gettext
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: 3.11
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('**/setup.py') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
-      - name: Install Dependencies
-        run: pip3 install isort
-      - name: Run isort
-        run: isort -c .
-  flake:
-    name: flake8
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: install gettext
-        run: sudo apt install gettext
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
-        with:
-          python-version: 3.11
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('**/setup.py') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
-      - name: Install Dependencies
-        run: pip3 install flake8
-      - name: Run flake8
-        run: flake8 .
-        working-directory: .
+
   ruff:
     name: ruff
     runs-on: ubuntu-latest
@@ -74,7 +32,10 @@ jobs:
             ${{ runner.os }}-pip-
       - name: Install Dependencies
         run: pip3 install ruff
-      - name: Run ruff
-        run: ruff format --check .
+      - name: Run ruff formatting check
+        run: ruff format --check --diff .
+        working-directory: .
+      - name: Run ruff linter
+        run: ruff check .
         working-directory: .
 
