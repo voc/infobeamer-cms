@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Infobeamer-CMS{% endblock %}</title>
-    <link rel="shortcut icon" href="{{ url_for('static', filename='event-logo.png') }}">
-    <link rel="stylesheet" href="{{url_for('static', filename='bootstrap.min.css')}}">
-    <link rel="stylesheet" href="{{url_for('static', filename='notyf.min.css')}}">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='event-logo.png', v=VERSION) }}">
+    <link rel="stylesheet" href="{{url_for('static', filename='bootstrap.min.css', v=VERSION)}}">
+    <link rel="stylesheet" href="{{url_for('static', filename='notyf.min.css', v=VERSION)}}">
     <link rel="stylesheet" href="{{url_for('static', filename='app.css', v=VERSION)}}">
     {% block head %}
     {% endblock %}
@@ -16,7 +16,7 @@
       <div class="container">
         <div class="navbar-header">
           <a class="navbar-brand" href="{{ url_for("index") }}">
-            <img src="{{url_for('static', filename='event-logo.png')}}">
+            <img src="{{url_for('static', filename='event-logo.png', v=VERSION)}}">
           </a>
           <a class="navbar-brand" href="{{ url_for("index") }}">
             Share your content
@@ -63,13 +63,13 @@
         <p>
           <a href="{{ url_for("faq") }}">FAQ / Contact</a> |
           <a href="{{ source_url }}">This project is open source</a> |
-          Screens run <a href="https://info-beamer.com"><img src="{{ url_for("static", filename="logo.png") }}">info-beamer</a> on Raspberry Pis.
+          Screens run <a href="https://info-beamer.com"><img src="{{ url_for("static", filename="logo.png", v=VERSION) }}">info-beamer</a> on Raspberry Pis.
         <br/><br/>
       </div>
     </div>
-    <script src="{{url_for('static', filename='vue.min.js')}}"></script>
-    <script src="{{url_for('static', filename='vue-resource.min.js')}}"></script>
-    <script src="{{url_for('static', filename='notyf.min.js')}}"></script>
+    <script src="{{url_for('static', filename='vue.min.js', v=VERSION)}}"></script>
+    <script src="{{url_for('static', filename='vue-resource.min.js', v=VERSION)}}"></script>
+    <script src="{{url_for('static', filename='notyf.min.js', v=VERSION)}}"></script>
     {% block js %}
     {% endblock %}
   </body>

@@ -73,8 +73,7 @@ APP_STARTUP_TIME = int(datetime.now().timestamp())
 VERSION = ""
 # try to determine which git revision we're running by probing stuff
 try:
-    with open(join(abspath(dirname(__file__)), ".bundlewrap_git_deploy")) as f:
-        VERSION = f.read().strip()[:8]
+    VERSION = check_output(["date", "-r", join(abspath(dirname(__file__)), ".bundlewrap_git_deploy"), "+%s"]).strip()
 except Exception:
     try:
         VERSION = check_output(["git", "rev-parse", "--short", "HEAD"]).strip()
