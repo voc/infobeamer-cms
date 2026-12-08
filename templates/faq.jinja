@@ -50,14 +50,14 @@
   <p>
     That depends on which SSO providers are available and which one you
     select. For most SSO providers, no specific requirements have to be
-    met apart from "account has to exist". If there are more requirements,
-    they are listed below.
+    met apart from "account has to exist".
   </p>
-  <h4>Github</h4>
+{% if 'github' in sso_providers %}
   <p>
-    A github account created at least one month ago or with at least 10
-    followers is required.
+    When using a GitHub account, it has to be created at least one month
+    ago or have at least 10 followers for login to be permitted.
   </p>
+{% endif %}
   <h3>What formats are supported?</h3>
   <p>
     Videos must be encoded in <b>H264</b> in a MP4 container. Every
