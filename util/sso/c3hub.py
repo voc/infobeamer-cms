@@ -5,7 +5,7 @@ from conf import CONFIG
 
 
 def get_c3hub_userid(userinfo_json):
-    return "c3hub:{}".format(userinfo_json["id"])
+    return "c3hub:{}".format(userinfo_json["sub"])
 
 
 def get_c3hub_username(userinfo_json):
@@ -15,6 +15,10 @@ def get_c3hub_username(userinfo_json):
 def check_c3hub_allowed_login(userinfo_json):
     # TODO check user age here
     return True
+
+
+def check_c3hub_no_limit(userinfo_json):
+    return userinfo_json.get('uffd_linked', False) is True
 
 
 def c3hub_badge_after_confirm(asset):

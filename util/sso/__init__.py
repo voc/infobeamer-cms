@@ -2,6 +2,7 @@ from conf import CONFIG
 from util.sso.c3hub import (
     c3hub_badge_after_confirm,
     check_c3hub_allowed_login,
+    check_c3hub_no_limit,
     get_c3hub_userid,
     get_c3hub_username,
 )
@@ -28,15 +29,15 @@ from util.sso.google import (
 SSO_CONFIG = {
     "c3hub": {
         "display_name": "40C3 Hub",
-        "authorize_url": "https://events.ccc.de/congress/2026/hub/sso/authorize/",
-        "token_url": "https://events.ccc.de/congress/2026/hub/sso/token/",
+        "authorize_url": "https://events.ccc.de/congress/2026/hub/identity/o/authorize",
+        "token_url": "https://events.ccc.de/congress/2026/hub/identity/o/api/token",
         "scopes": ["openid", "profile", "uffd_link"],
-        "userinfo_url": "https://api.events.ccc.de/congress/2026/me",
+        "userinfo_url": "https://events.ccc.de/congress/2026/hub/identity/o/api/userinfo",
         "challenge_instead_of_state": True,
         "functions": {
             "is_admin": lambda json: False,
             "login_allowed": check_c3hub_allowed_login,
-            "no_limit": lambda json: False,
+            "no_limit": check_c3hub_no_limit,
             "userid": get_c3hub_userid,
             "username": get_c3hub_username,
             "after_confirm_action": c3hub_badge_after_confirm,
