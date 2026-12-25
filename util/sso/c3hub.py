@@ -18,7 +18,7 @@ def check_c3hub_allowed_login(userinfo_json):
 
 
 def check_c3hub_no_limit(userinfo_json):
-    return userinfo_json.get('uffd_linked', False) is True
+    return userinfo_json.get("uffd_linked", False) is True
 
 
 def c3hub_badge_after_confirm(asset):

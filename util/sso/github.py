@@ -18,9 +18,7 @@ def check_github_allowed_login(userinfo_json):
     if userinfo_json["type"] != "User":
         return False
 
-    age = datetime.now(UTC) - datetime.fromisoformat(
-        userinfo_json["created_at"]
-    )
+    age = datetime.now(UTC) - datetime.fromisoformat(userinfo_json["created_at"])
     LOG.info(f"user is {age.days} days old")
     LOG.info("user has {} followers".format(userinfo_json["followers"]))
     return not (age.days < 31 and userinfo_json["followers"] < 10)
