@@ -6,34 +6,34 @@ Vue.component('moderate', {
       <h2>
         Upload by {{asset.username}}
       </h2>
-      <div class='embed-responsive embed-responsive-16by9' v-if='asset.filetype == "video"'>
-        <video class="embed-responsive-item" width="1920" height="1080" controls autoplay loop muted>
+      <div class='ratio ratio-16x9' v-if='asset.filetype == "video"'>
+        <video width="1920" height="1080" controls autoplay loop muted>
           <source :src='asset.url' type='video/mp4'/>
         </video>
       </div>
-      <img class='img-responsive' :src='asset.url' v-else/>
+      <img class='img-fluid' :src='asset.url' v-else/>
       <hr/>
       <template v-if='needs_moderation'>
-        <p class='text-centered'>
+        <p class='text-center'>
           Current state: <strong>{{asset.state}}</strong><br>
           Moderated by: <strong>{{asset.moderated_by}}</strong><br>
           Start time: <strong>{{epoch2String(asset.starts)}}</strong><br>
           End time: <strong>{{epoch2String(asset.ends)}}</strong>
         </p>
         <div class='row'>
-          <div class='col-xs-6'>
-            <button @click='moderate("confirm")' class='btn btn-lg btn-block btn-success'>
+          <div class='col-6'>
+            <button @click='moderate("confirm")' class='btn btn-lg w-100 btn-success'>
               Confirm
             </button>
           </div>
-          <div class='col-xs-6'>
-            <button @click='moderate("reject")' class='btn btn-lg btn-block btn-danger'>
+          <div class='col-6'>
+            <button @click='moderate("reject")' class='btn btn-lg w-100 btn-danger'>
               Reject
             </button>
           </div>
         </div>
       </template>
-      <div class='alert alert-success text-centered' v-if='completed'>
+      <div class='alert alert-success text-center' v-if='completed'>
         Thanks for moderating.
       </div>
     </div>

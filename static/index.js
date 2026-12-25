@@ -2,16 +2,16 @@
 
 Vue.component('asset-preview', {
   template: `
-    <div class='asset-live panel panel-default'>
-      <div class='panel-heading'>
+    <div class='asset-live card mb-3'>
+      <div class='card-header'>
         {{capitalizeFirstLetter(asset.filetype)}} uploaded by {{asset.username}}
       </div>
-      <div class='panel-body'>
+      <div class='card-body'>
         <a :href='asset.url' target="_blank">
-          <img class='img-responsive' :src='asset.thumb + "?size=328&crop=none"'>
+          <img class='img-fluid' :src='asset.thumb + "?size=328&crop=none"'>
         </a>
         <p v-if='asset.moderated_by'>Moderated by: {{asset.moderated_by}}</p>
-        <a v-if='asset.moderate_url' :href='asset.moderate_url' class="btn btn-primary btn-small">Moderate</a>
+        <a v-if='asset.moderate_url' :href='asset.moderate_url' class="btn btn-primary btn-sm">Moderate</a>
       </div>
     </div>
   `,

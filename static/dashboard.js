@@ -95,15 +95,15 @@ Vue.component('busy-icon', {
   // https://codepen.io/aurer/details/jEGbA
   template: `
     <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="24px" height="30px" viewBox="0 0 24 30" style="enable-background:new 0 0 50 50;" xml:space="preserve">
-      <rect x="0" y="9.87045" width="4" height="11.2591" :fill="color || '#333'">
+      <rect x="0" y="9.87045" width="4" height="11.2591" :fill="color || 'currentColor'">
         <animate attributeName="height" attributeType="XML" values="5;21;5" begin="0s" dur="0.6s" repeatCount="indefinite"></animate>
         <animate attributeName="y" attributeType="XML" values="13; 5; 13" begin="0s" dur="0.6s" repeatCount="indefinite"></animate>
       </rect>
-      <rect x="10" y="5.87045" width="4" height="19.2591" :fill="color || '#333'">
+      <rect x="10" y="5.87045" width="4" height="19.2591" :fill="color || 'currentColor'">
         <animate attributeName="height" attributeType="XML" values="5;21;5" begin="0.15s" dur="0.6s" repeatCount="indefinite"></animate>
         <animate attributeName="y" attributeType="XML" values="13; 5; 13" begin="0.15s" dur="0.6s" repeatCount="indefinite"></animate>
       </rect>
-      <rect x="20" y="8.12955" width="4" height="14.7409" :fill="color || '#333'">
+      <rect x="20" y="8.12955" width="4" height="14.7409" :fill="color || 'currentColor'">
         <animate attributeName="height" attributeType="XML" values="5;21;5" begin="0.3s" dur="0.6s" repeatCount="indefinite"></animate>
         <animate attributeName="y" attributeType="XML" values="13; 5; 13" begin="0.3s" dur="0.6s" repeatCount="indefinite"></animate>
       </rect>
@@ -129,34 +129,34 @@ Vue.component('busy-indicator', {
 
 Vue.component('asset-box', {
   template: `
-    <div class='asset-box panel panel-default'>
-      <div class='panel-heading'>
+    <div class='asset-box card mb-3'>
+      <div class='card-header'>
         {{capitalizeFirstLetter(asset.filetype)}}
       </div>
-      <div class='panel-body'>
-        <img class='img-responsive' :src='asset.thumb + "?w=328&h=191&crop=none"'>
+      <div class='card-body'>
+        <img class='img-fluid' :src='asset.thumb + "?w=328&h=191&crop=none"'>
         <hr/>
         <div class='row'>
-          <div class='col-xs-6'>
-            <div class="form-group">
-              <label class="control-label">First shown</label>
-              <select class="form-control" v-model='starts'>
+          <div class='col-6'>
+            <div class="mb-3">
+              <label class="form-label">First shown</label>
+              <select class="form-select" v-model='starts'>
                 <option :value='opt[0]' v-for='opt in start_values'>{{opt[1]}}</option>
               </select>
             </div>
           </div>
-          <div class='col-xs-6'>
-            <div class="form-group">
-              <label class="control-label">Shown until</label>
-              <select class="form-control" v-model='ends'>
+          <div class='col-6'>
+            <div class="mb-3">
+              <label class="form-label">Shown until</label>
+              <select class="form-select" v-model='ends'>
                 <option :value='opt[0]' v-for='opt in end_values'>{{opt[1]}}</option>
               </select>
             </div>
           </div>
         </div>
         <div class='row'>
-          <div class='col-xs-6'>
-            <button @click='review' class='btn btn-default' v-if='asset.state == "new"'>
+          <div class='col-6'>
+            <button @click='review' class='btn btn-outline-secondary' v-if='asset.state == "new"'>
               Request review
             </button>
             <div class='state-link review' v-if='asset.state == "review"'>
@@ -169,7 +169,7 @@ Vue.component('asset-box', {
               Rejected. <a href='/faq#rules'>Why?</a>
             </a>
           </div>
-          <div class='col-xs-6 text-right'>
+          <div class='col-6 text-end'>
             <button @click='remove' class='btn btn-danger'>
               Delete
             </button>

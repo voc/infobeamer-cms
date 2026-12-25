@@ -7,17 +7,17 @@ Vue.component('interrupt', {
     <div>
       <template v-if='!selected_room'>
         <p v-for='room in rooms'>
-          <button @click='selected_room=room.name' class='btn btn-lg btn-block'>
+          <button @click='selected_room=room.name' class='btn btn-lg w-100'>
             {{room.name}}
           </button>
         </p>
       </template>
       <template v-else>
-        <h2 class='text-centered'>{{selected_room}}</h2>
-        <button @click='selected_room=null' class='btn btn-lg btn-block'>
+        <h2 class='text-center'>{{selected_room}}</h2>
+        <button @click='selected_room=null' class='btn btn-lg w-100'>
           &lt; Back to room list..
         </button>
-        <button @click='interrupt(room_info.device_id, i.data)' class='btn btn-primary btn-lg btn-block'
+        <button @click='interrupt(room_info.device_id, i.data)' class='btn btn-primary btn-lg w-100'
           v-for='i in room_info.interrupts'
         >
           Show '{{i.name}}'

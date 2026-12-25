@@ -4,6 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Infobeamer-CMS{% endblock %}</title>
+    <script>
+      const darkMode = window.matchMedia('(prefers-color-scheme: dark)')
+      const setTheme = () => document.documentElement.setAttribute('data-bs-theme', darkMode.matches ? 'dark' : 'light')
+      setTheme()
+      darkMode.addEventListener('change', setTheme)
+    </script>
     <link rel="shortcut icon" href="{{ url_for('static', filename='event-logo.png', v=VERSION) }}">
     <link rel="stylesheet" href="{{url_for('static', filename='bootstrap.min.css', v=VERSION)}}">
     <link rel="stylesheet" href="{{url_for('static', filename='notyf.min.css', v=VERSION)}}">
@@ -12,34 +18,32 @@
     {% endblock %}
   </head>
   <body class='{{body_class}}'>
-    <nav class="navbar navbar-default navbar-expand">
+    <nav class="navbar navbar-expand bg-body-tertiary border-bottom">
       <div class="container">
-        <div class="navbar-header">
-          <a class="navbar-brand" href="{{ url_for("index") }}">
-            <img src="{{url_for('static', filename='event-logo.png', v=VERSION)}}">
-          </a>
-          <a class="navbar-brand" href="{{ url_for("index") }}">
-            Share your content
-          </a>
-        </div>
-        <ul class="nav navbar-nav">
-          <li {%if request.path==url_for("index")%}class="active"{%endif%}><a href="{{ url_for("index") }}">
+        <a class="navbar-brand" href="{{ url_for("index") }}">
+          <img src="{{url_for('static', filename='event-logo.png', v=VERSION)}}">
+        </a>
+        <a class="navbar-brand" href="{{ url_for("index") }}">
+          Share your content
+        </a>
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link{%if request.path==url_for("index")%} active{%endif%}"{%if request.path==url_for("index")%} aria-current="page"{%endif%} href="{{ url_for("index") }}">
             All content
           </a></li>
-          <li {%if request.path==url_for("faq")%}class="active"{%endif%}><a href="{{ url_for("faq") }}">
+          <li class="nav-item"><a class="nav-link{%if request.path==url_for("faq")%} active{%endif%}"{%if request.path==url_for("faq")%} aria-current="page"{%endif%} href="{{ url_for("faq") }}">
             FAQ / Contact
           </a></li>
-          <li><a href="{{ url_for("slideshow") }}">Slideshow</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for("slideshow") }}">Slideshow</a></li>
         </ul>
-        <ul class="nav navbar-nav navbar-right">
+        <ul class="navbar-nav ms-auto">
           {% if g.userid %}
-            <li {%if request.path==url_for("dashboard")%}class="active"{%endif%}><a href="{{ url_for("dashboard") }}">
+            <li class="nav-item"><a class="nav-link{%if request.path==url_for("dashboard")%} active{%endif%}"{%if request.path==url_for("dashboard")%} aria-current="page"{%endif%} href="{{ url_for("dashboard") }}">
               {{g.username}}'s content
             </a></li>
-            <li><a href="{{ url_for("logout") }}">Logout</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for("logout") }}">Logout</a></li>
           {% else %}
             {% for slug, name in sso_providers.items() %}
-              <li><a href="{{ url_for("login", provider=slug) }}"{% if slug==default_sso_provider %} style="font-weight: bolder;"{% endif %}>Login / Sign up using {{ name }}</a></li>
+              <li class="nav-item"><a class="nav-link{% if slug==default_sso_provider %} fw-bolder{% endif %}" href="{{ url_for("login", provider=slug) }}">Login / Sign up using {{ name }}</a></li>
             {% endfor %}
           {% endif %}
         </ul>
@@ -59,7 +63,7 @@
       {% block body %}
       {% endblock %}
       <hr/>
-      <div class='text-centered'>
+      <div class='text-center'>
         <p>
           <a href="{{ url_for("faq") }}">FAQ / Contact</a> |
           <a href="{{ source_url }}">This project is open source</a> |
